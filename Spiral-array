@@ -1,0 +1,91 @@
+// SPIRAL OF GIVEN ARRAY
+
+#include<stdio.h>
+int main(){
+    int n,m;
+    printf("Enter number of Rows: ");
+    scanf("%d",&n);
+    printf("Enter number of Coloumns: ");
+    scanf("%d",&m);
+    int arr[n][m];
+    printf("Enter all Elements! \n");
+    
+    for(int i=0;i<n;i++){
+        for(int j=0;j<m;j++){
+            scanf("%d",&arr[i][j]);
+        }
+    }
+
+
+    //spiral code.
+    int res[n][m];
+    for(int i=0;i<n;i++){
+        for(int j=0;j<m;j++){
+            res[i][j] = 0;
+        }
+    }
+
+    int minr = 0;                // Minimum Row
+    int maxr = n-1;              // Maximum Row
+    int minc = 0;                // Minimum Coloumn
+    int maxc = m-1;              // Maximum Coloumn
+    int r = 0;               // Total Number of Elements
+    int c = 0;
+   
+    while(minr<=maxr&&minc<=maxc){
+        //printing minr
+        for(int j=minc;j<=maxc;j++){               // This code print 2d array like this 
+            res[r][c++] = arr[minr][j];
+            if(c==m){
+                c=0;
+                r++;
+            }                                           //        --------------
+                                                        //          ----------
+        }                                               //            ------                    
+        minr++;
+
+        //printing maxc
+        for(int i=minr;i<=maxr;i++){                // This code print 2d array like this                      
+            res[r][c++] = arr[i][maxc];                                                                     
+            if(c==m){
+                c=0;
+                r++;                                //                    |
+            }                                       //                  | |                                    
+        }                                           //                  | |                                 
+        maxc--;                                     //                    |                                    
+                                                                                                
+        //printing maxr
+        if(minr<=maxr){
+            for(int j=maxc;j>=minc;j--){      // This code print 2d array like this
+                res[r][c++] = arr[maxr][j];                                                                                            
+                if(c==m){
+                    c=0;
+                    r++;
+                }                             //
+            }
+            maxr--;                           //             ----- 
+        }                                     //           ---------                                                                                       
+        
+        //printing minc
+        if(minc<=maxc){
+            for(int i=maxr;i>=minr;i--){        // This code print 2d array like this
+                res[r][c++] = arr[i][minc];                                                
+                if(c==m){
+                    c=0;
+                    r++;
+                }                                       //        |
+            }                                           //        | | 
+            minc++;                                     //        |  
+        }
+    }
+    printf("\n");
+    printf("Spiral Array is:- \n");
+    for(int i=0;i<n;i++){
+        for(int j=0;j<m;j++){
+            printf("%d ",res[i][j]);
+        }
+        printf("\n");
+    }
+    return 0;
+
+}
